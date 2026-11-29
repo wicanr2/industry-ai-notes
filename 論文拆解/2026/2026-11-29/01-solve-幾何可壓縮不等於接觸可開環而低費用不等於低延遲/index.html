@@ -1,0 +1,813 @@
+
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="從產業新聞與論文方法累積可驗證的 AI 研究判斷">
+      
+      
+      
+        <link rel="canonical" href="https://wicanr2.github.io/industry-ai-notes/%E8%AB%96%E6%96%87%E6%8B%86%E8%A7%A3/2026/2026-11-29/01-solve-%E5%B9%BE%E4%BD%95%E5%8F%AF%E5%A3%93%E7%B8%AE%E4%B8%8D%E7%AD%89%E6%96%BC%E6%8E%A5%E8%A7%B8%E5%8F%AF%E9%96%8B%E7%92%B0%E8%80%8C%E4%BD%8E%E8%B2%BB%E7%94%A8%E4%B8%8D%E7%AD%89%E6%96%BC%E4%BD%8E%E5%BB%B6%E9%81%B2/">
+      
+      
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.20">
+    
+    
+      
+        <title>SOLVE：幾何可壓縮，不等於接觸可開環；低費用也不等於低延遲 - Industry AI Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.e53b48f4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="industry-light" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#solve" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <span class="site-purpose">不只摘要：追蹤問題、證據、敘事與可重用的思考模型</span>
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../../../.." title="Industry AI Notes" class="md-header__button md-logo" aria-label="Industry AI Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19.07 14.88 2.05 2.05L15.06 23H13v-2.06zm1.97-1.75c.14 0 .27.06.38.17l1.28 1.28c.22.21.22.56 0 .77l-1 1-2.05-2.05 1-1c.11-.11.25-.17.39-.17M17 4v6l-2-2-2 2V4H9v16h2v2H7c-1.05 0-2-.95-2-2v-1H3v-2h2v-4H3v-2h2V7H3V5h2V4a2 2 0 0 1 2-2h12c1.05 0 2 .95 2 2v6l-2 2V4zM5 5v2h2V5zm0 6v2h2v-2zm0 6v2h2v-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Industry AI Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              SOLVE：幾何可壓縮，不等於接觸可開環；低費用也不等於低延遲
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="industry-light" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切換至深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切換至深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="industry-dark" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切換至淺色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切換至淺色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/wicanr2/industry-ai-notes" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    wicanr2/industry-ai-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Industry AI Notes" class="md-nav__button md-logo" aria-label="Industry AI Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19.07 14.88 2.05 2.05L15.06 23H13v-2.06zm1.97-1.75c.14 0 .27.06.38.17l1.28 1.28c.22.21.22.56 0 .77l-1 1-2.05-2.05 1-1c.11-.11.25-.17.39-.17M17 4v6l-2-2-2 2V4H9v16h2v2H7c-1.05 0-2-.95-2-2v-1H3v-2h2v-4H3v-2h2V7H3V5h2V4a2 2 0 0 1 2-2h12c1.05 0 2 .95 2 2v6l-2 2V4zM5 5v2h2V5zm0 6v2h2v-2zm0 6v2h2v-2z"/></svg>
+
+    </a>
+    Industry AI Notes
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/wicanr2/industry-ai-notes" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    wicanr2/industry-ai-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首頁
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E7%A0%94%E7%A9%B6%E5%B0%8E%E8%A6%BD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    研究導覽
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E6%96%B0%E8%81%9E%E6%8B%86%E8%A7%A3/2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    每日新聞
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    論文拆解
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E6%96%87%E7%AB%A0%E6%8B%86%E8%A7%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    文章拆解
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%B0%88%E9%A1%8C%E8%A8%8E%E8%AB%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    專題討論
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E6%80%9D%E8%80%83%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    思考模型
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%85%B6%E4%BB%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    其他筆記
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E7%AD%86%E8%A8%98%E6%95%B4%E7%90%86%E6%96%B9%E5%90%91/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    整理方向
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      來源、版本與閱讀邊界
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 缺口不是「LLM 不會控制」，而是一次決策承諾多大範圍
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 任務、輸入輸出與控制責任
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 任務、輸入輸出與控制責任">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 模型決策層
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-grounding" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 度量 grounding 層
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-executor" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 executor 層
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-training-free" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. training-free 的準確意思：不改權重，不是沒有資料或試錯
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 哪些實驗真的檢驗了機制？
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 哪些實驗真的檢驗了機制？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 主結果：先分模型、資料與分母
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 三個較接近機制的測試
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 經驗規則與統計強度
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 低費用、低延遲、物理成功是三本帳
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. 第一性原理：真正要保留的是接觸狀態，而不只幾何折點
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. 可複用問題與下一步驗證
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="solve">SOLVE：幾何可壓縮，不等於接觸可開環；低費用也不等於低延遲<a class="headerlink" href="#solve" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>問題</strong>：LLM 每次應交給機器人一小步、整段程式，還是少量有序末端位姿？
+<strong>方法</strong>：SOLVE 讓模型寫絕對 keyposes，幾何工具回答少量像素的世界座標，executor 補密集控制；離線經驗再壓成有成本上限的規則。
+<strong>判讀</strong>：結果支持重新設計動作介面與回饋邊界，但示範軌跡可壓縮不是物理重播證明；低 token 費用、低呼叫數與可即時反應必須分帳。</p>
+</blockquote>
+<h2 id="_1">來源、版本與閱讀邊界<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>論文：<em>SOLVE: Sparse, Ordered Keyposes Make LLM Agents Versatile and Efficient Robot Manipulator</em>（摘要頁為單數 Manipulator；PDF／HTML 標題為複數 Manipulators，保留差異）。</li>
+<li>作者：Xiang Li、Hongyu Zhou、Ya-Li Li、Tao Li、Rui Zhang、Junjie Lai、Weihua Zhang、Shengjin Wang。</li>
+<li>版本：<strong>arXiv:2611.34750v1</strong>；2026-11-25 17:25:17 UTC 提交。</li>
+<li><a href="https://arxiv.org/abs/2611.34750">官方摘要與版本歷史</a>｜<a href="https://arxiv.org/abs/2611.34750v1">版本摘要</a>｜<a href="https://arxiv.org/html/2611.34750v1">HTML 原文</a>｜<a href="https://arxiv.org/pdf/2611.34750v1">版本 PDF</a>｜<a href="https://serenos.github.io/solve-website/">作者專案頁</a>（連結由原文提供，本次未查網站／程式）。</li>
+<li>擷取／實讀：<strong>2026-11-29，Asia/Taipei，09:00 後</strong>。現行官方摘要僅見 v1，未見 withdrawn／retracted 標記；這不是外部撤稿資料庫的全面查核。</li>
+<li><strong>實際閱讀</strong>：版本 PDF 以既有 <code>pdftotext -layout</code> 抽取，讀摘要、§1–5 正文（含 §3 方法、§4 主表／消融／分析、限制），以及同一 PDF 的補充材料 A–E，特別核對 B 評估／費用口徑、C.1–C.4、D 提示摘要、E.1 控制比較與 E.2 真機；亦讀 E.3 RoboTwin 的不同經驗更新協定。已取得官方 HTML 作原文對照。未逐篇查參考文獻、未審碼或重跑；F 僅讀圖說，不聲稱已視覺核驗逐圖或看完影片。PDF 有字型警告但成功產生文字。</li>
+<li>11-27／11-28 僅將此篇列為候選；今日才新增方法閱讀筆記，不回改舊索引的「未讀方法」。</li>
+</ul>
+<h2 id="1-llm">1. 缺口不是「LLM 不會控制」，而是一次決策承諾多大範圍<a class="headerlink" href="#1-llm" title="Permanent link">&para;</a></h2>
+<p>原文把兩個極端分開：逐小步呼叫模型，付出大量推理等待；一次生成操作程式，則可能依賴技能庫，且回饋太晚。SOLVE 的折衷不是取消底層控制，而是讓模型直接指定少量末端位姿，執行完這一段再看影像。它的 keypose 是手臂應到達的姿態，不是物件上的 keypoint，也不是只寫抽象「抓取」。</p>
+<p>作者先對成功 DROID 示範做幾何壓縮：保留首尾及抓／放事件，位置線性插值、姿態球面插值，迭代加入誤差最大的 frame。57,534 段有效成功示範在 2 cm／10° 容許誤差下，一次抓或放中位數約需 6 個 keyposes，而非 96 個錄製動作。</p>
+<p><strong>不能跨過的界線</strong>：補充 C.1 明說沒有物件狀態，不能重播壓縮軌跡量任務成功；失敗 DROID 示範也有 88.9% 路程落在長直段。故「可壓縮」支持介面設計假說，不能辨識哪些短接觸段決定成功，更不能證明省略回饋不影響摩擦、碰撞或持物穩定。</p>
+<h2 id="2">2. 任務、輸入輸出與控制責任<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<h3 id="21">2.1 模型決策層<a class="headerlink" href="#21" title="Permanent link">&para;</a></h3>
+<p>任務是於環境步數預算內完成語言指令。模型收到多視角 RGB、各臂當前 grasp-point 位姿／夾爪開度、上次執行回饋、剩餘步數、文字歷史，以及可選示範指南與經驗規則。只保留最近兩次觀測的影像，較早影像改成 placeholder；不是無限視覺記憶。</p>
+<p>每次模型呼叫只能選一個工具：查點、移動、等待或放棄。查點不推進環境；移動最多交五個有序 keyposes，真機繪圖放寬至三十個。抽象接口可寫為：</p>
+<div class="arithmatex">\[
+K=(k_1,\ldots,k_n),\quad k_i=(\mathbf p_i,\boldsymbol\theta_i,g_i),\quad n\leq5.
+\]</div>
+<p>其中 <span class="arithmatex">\(K\)</span> 是本次移動序列，<span class="arithmatex">\(n\)</span> 是序列長度；<span class="arithmatex">\(\mathbf p_i\)</span> 為世界座標抓握點的三維位置，<span class="arithmatex">\(\boldsymbol\theta_i\)</span> 是末端 pitch／roll／yaw，<span class="arithmatex">\(g_i\in[0,1]\)</span> 為夾爪開度。此式簡寫單臂情況；多臂可在同一 keypose 指定多臂欄位，未指定維度保持原值。這是<strong>介面定義，不是安全或成功保證</strong>。</p>
+<p>關鍵語意是「到位後才改夾爪」，模型也能指定加減速 ramp：自由空間較長較快，接觸附近較短較慢。但這些選擇仍由模型推理，未提供力回饋保證。</p>
+<h3 id="22-grounding">2.2 度量 grounding 層<a class="headerlink" href="#22-grounding" title="Permanent link">&para;</a></h3>
+<p>模型先挑任務相關像素，工具才回世界座標，附來源標籤：</p>
+<ol>
+<li>模擬中以已校正相機做 epipolar matching；不是假設像素落在桌面。以平面誘導 patch warp、相關性、唯一性及紋理門檻篩選，可借用過去腕部相機視角。</li>
+<li>無可靠匹配時用 Depth Anything 3，依已知桌面平面校正尺度；補充材料還列桌面 fallback。稀疏的是查詢／回傳介面，<strong>不等於深度模型只算幾個像素</strong>：DA3 每個觀測跑一次，多個查詢共享。</li>
+<li>真機優先 FoundationStereo 腕部紅外雙目深度，缺值再跨視角三角測量、桌面 fallback；需手眼與相機外參校正。</li>
+</ol>
+<p>來源標籤讓模型知道該重測還是採用，但本次沒看到把標籤轉為校準錯誤機率或硬性接觸安全界限的機制。</p>
+<h3 id="23-executor">2.3 executor 層<a class="headerlink" href="#23-executor" title="Permanent link">&para;</a></h3>
+<p>executor 將每段拆成最多 5 cm／20° 的小段，交 motion planner 解關節路徑；不可達就停止並回報失敗 keypose。滑脫監測可停止該臂並跳過剩餘 keyposes，完整閉爪抓空則回報而不一定停止。超過十秒的移動會被拒絕、需拆段。</p>
+<p>所以「稀疏控制」只在 <strong>LLM 決策層</strong> 成立：底層仍密集執行、回報及監測。它不是完全開環，也沒有證明每段內所有外部變化都能被視覺重新規劃即時攔住；真機還暴露整臂／相機 clearance 的問題。</p>
+<h2 id="3-training-free">3. training-free 的準確意思：不改權重，不是沒有資料或試錯<a class="headerlink" href="#3-training-free" title="Permanent link">&para;</a></h2>
+<p>SOLVE 不訓練新的機器人 policy／loss，模型權重凍結；本次不能據此推論底座預訓練資料無相關任務。它有兩種額外知識路徑：</p>
+<ul>
+<li><strong>指南</strong>：RoboDojo 有示範的任務取一段軌跡與影像，離線寫階段、動作值、抓取幾何與檢查點，區分通用策略和示範布局座標。Open、RoboLab 與真機不帶該指南。</li>
+<li><strong>經驗</strong>：在不同於評估布局的場景反覆 rollout，以結果更新筆記；三組獨立筆記各跑五回，合計每任務十五回，再合併成最多五條、每條最多七十個英文詞的條件式規則，僅保留至少兩回支持的經驗，限制重試／驗證成本；另蒸餾八條跨任務通則，評估前凍結。</li>
+</ul>
+<p>這是以外部文字作 test-time context 的離線改良，不是梯度訓練。不同布局隔離降低直接重看評估場景的問題，但不等於測試任務完全未知：task-specific 規則仍來自同類任務。真機沒有預先指南／規則，卻仍可能有人示範搭城堡，因為「看一次再重建」本身是任務；zero-shot 不等於完全無人類輸入。</p>
+<p>補充 E.3 的 RoboTwin 更不同：每任務一段指南，經驗在每回後更新給後續回使用，而非主實驗的預先合併凍結。不能把它的 Easy 94.6%／Hard 95.0% 和主表都包成同一凍結協定；本文不以此加碼主結論。</p>
+<h2 id="4">4. 哪些實驗真的檢驗了機制？<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<h3 id="41">4.1 主結果：先分模型、資料與分母<a class="headerlink" href="#41" title="Permanent link">&para;</a></h3>
+<p>以下是<strong>作者報告</strong>，不是本筆記重現的實驗：</p>
+<ul>
+<li><strong>RoboDojo-Sim，42 任務</strong>：成功率 SR 與部分得分分列。GPT-6 Astra 加經驗的官方 hidden seed 3 評估為 2,100 episodes、74.5% SR／78.9 score；較便宜 GPT-6.1 Sol 是 seeds 0／1、每任務五回的兩次平均，無經驗 61.5%、有經驗 68.0%。不把換底座、換 seed／規模後的差距全歸介面。</li>
+<li><strong>RoboLab，120 任務</strong>：每任務五回，共 600；無指南，無經驗 79.8%、加經驗 84.5%。作者比較 SenseNova-RoboRSI 57.1% 等榜單，但不是各方法在相同資料／預算下全面重訓。</li>
+<li><strong>UR12e 真機，16 任務／85 回</strong>：75 回成功；插銷入孔僅 2/5，折衣 6/10，不可用整體約 88% 掩蓋接觸弱點。成功由人依固定條件、終點影像判定。模型種類按任務事前隨機分派並固定，不是兩個模型各跑完同一套真機對照。</li>
+</ul>
+<p>主表平均與消融平均不同：Table 1 先平均 Generalization 的 standard／randomized，再和另外四維平均；Table 5 只留 standard，因此 61.5／68.0 與 62.2／68.3 不是互相矛盾。單因素圖另以 seed 0 的 209 個 standard episodes 為成功比例；有一個布局因模擬不穩定未開始。不同數字不能直接串成同一提升曲線。</p>
+<h3 id="42">4.2 三個較接近機制的測試<a class="headerlink" href="#42" title="Permanent link">&para;</a></h3>
+<p><strong>介面與 grounding 逐步加入（Table 5）</strong>：逐步控制基線平均 22.9%，換稀疏 keyposes＋executor 49.5%，再加查點 62.2%，再加經驗 68.3%。支持整個配方有效，但第一步同時換 executor，不能稱已單獨隔離「稀疏表示」的純因果效果。</p>
+<p><strong>固定每次 keypose 上限（Figure 6）</strong>：上限一／三／五時，SR 為 69.8／67.8／68.2%，呼叫數 56.6／36.2／33.7。主要訊息是成功率沒有隨更大 batch 單調變好，卻可少付呼叫成本；而「一次一個絕對位姿、planner 走完」也不等於舊逐小步接口。</p>
+<p><strong>查點的 coverage 與誤差（Table 7）</strong>：1,182 個 Precision 查詢，單看接受的三角測量中位誤差 4.6 mm，但只涵蓋 37%；完整鏈涵蓋 100%、中位誤差 5.4 mm、64% 在 1 cm 內。必須把 coverage 與 conditional error 一起看，不能說所有點皆有 4.6 mm 精度；現有數字也不足以推得 1 mm 入孔保證。</p>
+<h3 id="43">4.3 經驗規則與統計強度<a class="headerlink" href="#43" title="Permanent link">&para;</a></h3>
+<p>49 個公開子集配對回合中，完整配方成功 33/49，移除指南或經驗各 27/49，同時移除為 19/49。作者 Wilson 95% 區間對完整配方為 53.4–78.8%，單項移除的 exact McNemar 檢驗皆未達常用顯著門檻（各 p=0.21），同時移除 p=0.009；不是「單項無效」，而是樣本不足以穩健分辨較小效果。</p>
+<p>此處成功率定義為：</p>
+<div class="arithmatex">\[
+\widehat p=\frac{s}{N},\qquad s=33,\quad N=49.
+\]</div>
+<p><span class="arithmatex">\(s\)</span> 為成功回數，<span class="arithmatex">\(N\)</span> 為該子集可執行回數，<span class="arithmatex">\(\widehat p\)</span> 是樣本比例。上述 Wilson 區間是作者對此比例的不確定性摘要；不是單回任務成功保證，也不處理任務內相關性或所有分布外風險。McNemar 比的是同回合兩設定誰獨贏，不是兩個獨立榜單平均。</p>
+<p>持續寫筆記二十輪的結果先升後降，作者指出容量滿後易被最近一回的布局敘事覆寫；合併、去座標、凍結是重要方法。可是三組各五回、至少兩回支持，不構成普遍規則的統計保證；應另驗罕見反例與規則衝突。</p>
+<h2 id="5">5. 低費用、低延遲、物理成功是三本帳<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<p>原文按 token log 與當時牌價、含 prompt cache 折扣，報告 Sol 約 US<span class="arithmatex">\(0.5／episode、Astra 約 US\)</span>1.7；與公開逐步 Astra 基線 US$21.1 比。此處的費用<strong>不是本次查詢的現行價格</strong>，也不是全系統成本：補充 B 明列一張 GPU 還在跑 planner／DA3，未見機器人折舊、GPU、校正、人工作業與離線寫指南／十五回經驗的完整攤提。可稱評估 episode 的 API token 帳較低，不能稱所有部署成本下降十二倍。</p>
+<p>真機有完整 log 的回合平均 6.6 分鐘；推理呼叫中位數 11.7 秒、執行序列 6.1 秒。作者自己將適用範圍限定在 quasi-static 場景。更少呼叫能省錢，卻不會自動把每次等待變成即時控制；且 timing／呼叫／keyposes 欄只對完整 log 回合統計，不是全部 85 回的完整平均。真機逐步 baseline 每任務只試一次、均未成功且太慢，作者未放主表；這個探索不能替代足量配對真機比較。</p>
+<h2 id="6">6. 第一性原理：真正要保留的是接觸狀態，而不只幾何折點<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><strong>最小必要狀態</strong>應包含目標與執行進度、末端／夾爪狀態、量測來源與年齡、是否持物／接觸／滑脫、剩餘預算；若要面對動態場景，還需可中斷時點與未執行承諾。SOLVE 直接顯式提供其中一部分，其餘仍靠影像與推理，不可把這份分析需求當成原文已實作的完整狀態機。</p>
+<ul>
+<li><strong>技術／計算限制</strong>：API 推理秒級，序列內不逐點再叫模型；可用低層監測不等於視覺全程重規劃。相機／桌面校正是度量接口的前提。</li>
+<li><strong>資料限制</strong>：幾何壓縮只量軌跡，無物件狀態即無法重播驗收；布局隔離不是任務完全隔離，榜單資料／底座／預算也不同。</li>
+<li><strong>物理限制</strong>：短段接觸可能決定全部成功；插入、折衣、薄物持握需要力／觸覺與整機碰撞界限。作者以 LLM 標記失敗原因並說沒有主要感知失敗，是 trace-based 分類，不是排除感知參與所有失敗的因果證明。</li>
+<li><strong>有效條件（本筆記推論）</strong>：場景在模型等待期間近似不變、幾何可測、planner 能連接位姿、局部接觸可由有限監測處理時，稀疏承諾可減少無用語言決策。若物件會移動、滑落不可逆、碰撞先於下一回觀測發生，該分工就可能失效。</li>
+</ul>
+<p>與 <a href="../../2026-11-16/01-reins-%E6%A2%9D%E4%BB%B6%E5%8B%95%E4%BD%9C%E9%8F%88%E8%88%87%E6%97%81%E7%99%BD%E6%96%B0%E9%AE%AE%E5%BA%A6%E8%A6%81%E5%88%86%E9%96%8B%E9%A9%97%E8%AD%89/">Reins 的鏈內條件與旁白新鮮度</a>作接口對讀：SOLVE 不只串工具，而是定義到位後夾爪、滑脫與失敗回報。與 <a href="../../2026-11-28/01-dtu-bench-%E6%B8%85%E6%8E%89%E8%88%8A%E5%8B%95%E4%BD%9C%E4%B8%8D%E7%AD%89%E6%96%BC%E6%92%A4%E9%8A%B7%E8%88%8A%E5%B7%A5%E4%BD%9C%E7%9A%84%E7%89%A9%E7%90%86%E6%89%BF%E8%AB%BE/">DTU-Bench 的物理承諾</a>則共同問：序列尚未執行與手裡已拿的物件，能否分開取消？本文沒有驗新指令中斷，不能假定已整合或已具安全撤銷。</p>
+<h2 id="7">7. 可複用問題與下一步驗證<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
+<p>研究介面時，先問：<strong>省掉的是模型決策、觀測、物理控制，還是只換成另一層執行？</strong> 再把可壓縮、可規劃、可物理完成、可低成本交付四層分開。</p>
+<ol>
+<li>固定模型、executor、查點與總推理預算，比一個絕對位姿與自適應序列；用接觸事件而非幾何誤差選觀測邊界，分報完整成功、尾延遲與碰撞／滑脫。</li>
+<li>在序列中途移物、換指令或撤銷，量測新事件到停止／正確新動作的延遲；加入整臂＋相機 clearance 與力回饋，確認安全不是由真機 protective stop 事後兜底。</li>
+<li>對凍結規則做任務留出、反例／衝突測試，並攤提指南、十五回探索、GPU 與人工校正；判斷便宜是否仍在新任務量小的現場成立。</li>
+</ol>
+<p>以上均為待驗證提案，不是原文已完成的實驗。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 CY Wang
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/wicanr2/industry-ai-notes" target="_blank" rel="noopener" title="GitHub repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "search.share", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+        <script src="../../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
