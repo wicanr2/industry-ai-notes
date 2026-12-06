@@ -1,0 +1,803 @@
+
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="從產業新聞與論文方法累積可驗證的 AI 研究判斷">
+      
+      
+      
+        <link rel="canonical" href="https://wicanr2.github.io/industry-ai-notes/%E6%96%B0%E8%81%9E%E6%8B%86%E8%A7%A3/2026/2026-12-06/01-ASR%E8%AA%9E%E6%96%99%E9%87%8D%E4%B8%8A%E6%9E%B6%E8%A6%81%E5%88%86%E9%96%8B%E7%A4%BA%E7%AF%84%E5%8C%85%E8%A8%93%E7%B7%B4%E5%B1%A5%E6%AD%B7%E8%88%87%E5%A0%B4%E5%9F%9F%E9%A9%97%E6%94%B6/">
+      
+      
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.20">
+    
+    
+      
+        <title>ASR 語料重上架：示範包、訓練履歷與場域驗收是三份不同的交付 - Industry AI Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.e53b48f4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="industry-light" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#asr" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <span class="site-purpose">不只摘要：追蹤問題、證據、敘事與可重用的思考模型</span>
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../../../.." title="Industry AI Notes" class="md-header__button md-logo" aria-label="Industry AI Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19.07 14.88 2.05 2.05L15.06 23H13v-2.06zm1.97-1.75c.14 0 .27.06.38.17l1.28 1.28c.22.21.22.56 0 .77l-1 1-2.05-2.05 1-1c.11-.11.25-.17.39-.17M17 4v6l-2-2-2 2V4H9v16h2v2H7c-1.05 0-2-.95-2-2v-1H3v-2h2v-4H3v-2h2V7H3V5h2V4a2 2 0 0 1 2-2h12c1.05 0 2 .95 2 2v6l-2 2V4zM5 5v2h2V5zm0 6v2h2v-2zm0 6v2h2v-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Industry AI Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ASR 語料重上架：示範包、訓練履歷與場域驗收是三份不同的交付
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="industry-light" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切換至深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切換至深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="industry-dark" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切換至淺色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切換至淺色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/wicanr2/industry-ai-notes" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    wicanr2/industry-ai-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Industry AI Notes" class="md-nav__button md-logo" aria-label="Industry AI Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19.07 14.88 2.05 2.05L15.06 23H13v-2.06zm1.97-1.75c.14 0 .27.06.38.17l1.28 1.28c.22.21.22.56 0 .77l-1 1-2.05-2.05 1-1c.11-.11.25-.17.39-.17M17 4v6l-2-2-2 2V4H9v16h2v2H7c-1.05 0-2-.95-2-2v-1H3v-2h2v-4H3v-2h2V7H3V5h2V4a2 2 0 0 1 2-2h12c1.05 0 2 .95 2 2v6l-2 2V4zM5 5v2h2V5zm0 6v2h2v-2zm0 6v2h2v-2z"/></svg>
+
+    </a>
+    Industry AI Notes
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/wicanr2/industry-ai-notes" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    wicanr2/industry-ai-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首頁
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E7%A0%94%E7%A9%B6%E5%B0%8E%E8%A6%BD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    研究導覽
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    每日新聞
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E8%AB%96%E6%96%87%E6%8B%86%E8%A7%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    論文拆解
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E6%96%87%E7%AB%A0%E6%8B%86%E8%A7%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    文章拆解
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%B0%88%E9%A1%8C%E8%A8%8E%E8%AB%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    專題討論
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E6%80%9D%E8%80%83%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    思考模型
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%85%B6%E4%BB%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    其他筆記
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E7%AD%86%E8%A8%98%E6%95%B4%E7%90%86%E6%96%B9%E5%90%91/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    整理方向
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      來源、時間與實際閱讀範圍
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      一、核心命題：修正公開包，不等於補齊模型履歷
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      二、逐項證據鏈：哪些能確認，哪些仍是聲明
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二、逐項證據鏈：哪些能確認，哪些仍是聲明">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 已有重新公開的文件與資料集入口
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 公開示範資料與已發布權重的關係
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 授權範圍已較明確，但不是「整包同一授權」
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      三、文章怎麼安排：先釐清物件，再留下驗收問題
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      四、關鍵口徑：別把檔案標籤變成能力分數
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      五、產業機制與成本：公共成果的價值也在降低交接摩擦
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      六、第一性原理：先問哪一項不確定性被移除了
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      七、替代解釋與反事實
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      八、下一步追蹤：期限與會改變判斷的證據
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      九、可重用模型：四張清單，逐一交還責任
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="asr">ASR 語料重上架：示範包、訓練履歷與場域驗收是三份不同的交付<a class="headerlink" href="#asr" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>發生什麼事</strong>：數產署於 12 月 5 日晚間公告示範語料修正後重新公開；目前文件分開標示語料的 CC0 與程式碼／模型的 TRAIL 授權。
+<strong>為什麼值得讀</strong>：能下載及試跑的示範包，可以降低接入成本，卻不能回答已發布模型究竟用什麼資料訓練，或能否勝任客服現場。
+<strong>本篇判斷</strong>：公開文件已有可核對的修正，但「示範語料未用於專案模型訓練」仍是主管機關／專案方聲明，不是本次獨立查核的訓練事實。</p>
+</blockquote>
+<h2 id="_1">來源、時間與實際閱讀範圍<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>主報導</strong>：<a href="https://www.ithome.com.tw/news/181049">iThome／蘇文彬｜數產署釐清 AI 語音資料集爭議，示範語料未用於模型訓練，修正授權資訊後改採 CC0 重新釋出</a>。2026-12-05 發表，頁尾載明 <strong>12-05 23:48</strong> 更新，補入當日 20:30 公告。已讀更新後完整主文及兩個分節；不是把晚間更新當成前一日早上已知消息。</li>
+<li><strong>第一手聲明</strong>：數位發展部數位產業署在專案 Hugging Face 所刊 <a href="https://huggingface.co/datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample/blob/6128984f01189bb09d3eac86e635dab86b2ed93f/%E8%AA%AA%E6%98%8E%282026-12-04%202200%29.md">12-04 22:00 說明</a>、<a href="https://huggingface.co/datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample/blob/6128984f01189bb09d3eac86e635dab86b2ed93f/%E8%AA%AA%E6%98%8E%282026-12-05%202030%29.md">12-05 20:30 說明</a>，兩份全文均已讀。固定台語語料 repo revision 為 <code>6128984f01189bb09d3eac86e635dab86b2ed93f</code>。</li>
+<li><strong>目前交付文件</strong>：已讀 <a href="https://github.com/adi-gov-tw/Taiwan-Tongues-ASR-CE/blob/b4b1ed43fd50c7928b36ae87e70b274a42162953/index.md">GitHub README</a> 與 <a href="https://github.com/adi-gov-tw/Taiwan-Tongues-ASR-CE/blob/b4b1ed43fd50c7928b36ae87e70b274a42162953/LICENSE">LICENSE</a>，revision <code>b4b1ed43fd50c7928b36ae87e70b274a42162953</code>。亦已讀<a href="https://huggingface.co/datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-zhtw-sample/blob/0a9f071c60e6850dad01565d3cdfe5822ab50c23/index.md">國語資料卡</a>、<a href="https://huggingface.co/datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien-sample/blob/6128984f01189bb09d3eac86e635dab86b2ed93f/index.md">台語資料卡</a>、<a href="https://huggingface.co/datasets/adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hakka-sample/blob/a1b0d7965a3fe886b1b239393d645bd89ea0367b/index.md">客語資料卡</a>，及<a href="https://huggingface.co/adi-gov-tw/Taiwan-Tongues-ASR-CE-pretrained-v1.0/blob/1180db44b24838d99f16ac8da093bd9238cf4f85/index.md">可微調模型卡</a>全文。</li>
+<li><strong>檢索日期</strong>：2026-12-06 08:00 後，Asia/Taipei。iThome 直連曾回 HTTP 403，改由公開 reader 取得；GitHub API 與 Hugging Face 固定版本原文可讀。未下載音訊、權重或大型資料包，未重跑辨識／訓練，未看完整訓練帳本、政府契約、驗收紀錄或外部專家審查報告。英語資料卡與各資料集 LICENSE 全文本輪未讀，不把 metadata 標示當成完整法律審查。</li>
+</ul>
+<h2 id="_2">一、核心命題：修正公開包，不等於補齊模型履歷<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>本次有價值的新證據，不是再爭辯「能否拿開放語料」，而是正式補件後可以問清楚：<strong>公開的是哪一個物件、它的用途與權利標示是什麼，以及哪些判斷仍須另一份證據。</strong></p>
+<p>至少分成三份交付：</p>
+<ol>
+<li><strong>示範包</strong>：驗證格式、工具鏈與使用流程能否銜接。資料集內叫 <code>train</code> 的 split，表示使用者可拿它試作訓練，不等於已發布權重當初用過它。</li>
+<li><strong>訓練履歷</strong>：已發布權重的資料來源、版本、處理流程與實際訓練設定。示範包來源揭露，不能代替這份履歷。</li>
+<li><strong>場域驗收</strong>：在買方指定的語言、口音、噪音、專有詞與工作流程中，是否少錯、可回復、能節省人工。就算前兩份完整，也不能跳過這一份。</li>
+</ol>
+<p>這不是認定模型沒有價值；是避免用一項已修正的公開成果，替另一項尚未取得的證據背書。</p>
+<h2 id="_3">二、逐項證據鏈：哪些能確認，哪些仍是聲明<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. 已有重新公開的文件與資料集入口<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>可直接核對的事實</strong>：Hugging Face 公開 API 可列出國、台、客、英四個 <code>-sample</code> 資料集；本次取得國／台／客資料卡。這些卡片目前寫明示範用途與 CC0-1.0，國／台語卡列出 Common Voice 22.0 來源及原始紀錄對照欄位。</li>
+<li><strong>官方主張</strong>：12-05 公告稱已完成來源、處理方式及授權資訊補充，並移除標記為 <code>zh-CN</code> 的樣本。</li>
+<li><strong>本筆記推論及界線</strong>：可以確認文件與入口可讀，不能確認每個音檔均與文件一致，也不能確認刪除已完整執行。未枚舉資料包，不寫「全量資料已驗證」。</li>
+</ul>
+<h3 id="2">2. 公開示範資料與已發布權重的關係<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>官方主張</strong>：12-04 說明表示國、台、英示範語料整理自 Common Voice 22.0，客語是專案語音合成資料；示範語料沒有用來訓練本專案已發布模型。</li>
+<li><strong>專案文件的同源佐證</strong>：目前資料卡也寫明基礎模型另用資料集訓練。這讓對外定義較一致，但聲明與資料卡來自同一專案體系，不能算兩組獨立訓練證據。</li>
+<li><strong>作者判斷</strong>：iThome 在文末追問實際訓練語料來源、規模與組成，指出這些在最新說明中未揭露。</li>
+<li><strong>本筆記交叉檢視</strong>：可微調模型卡有基底 <code>openai/whisper-large-v2</code>、格式與使用流程，但本輪所讀內容未提供可核對的完整訓練清冊。不能由此反推訓練資料違法、沒有在地資料，或專案沒有訓練。</li>
+</ul>
+<h3 id="3">3. 授權範圍已較明確，但不是「整包同一授權」<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>文件事實</strong>：GitHub README 把程式碼／模型列為 TRAIL v0.1，示範語料列為 CC0-1.0。TRAIL LICENSE 文字本身仍涵蓋模型、程式碼與資料三類；故閱讀時必須同時識別個別物件與其目前聲明，不能只看 repo 根目錄一張 LICENSE。</li>
+<li><strong>客語補充</strong>：客語卡明說音訊為合成內容、文字由團隊依生活情境編製；其 TTS 模型訓練包含部分取得授權的客委會語料。這是專案自述，未取得該授權文件，不宣判其法律完備性。</li>
+<li><strong>本筆記推論</strong>：資料、權重、程式與應用程式要分開做權利／義務盤點；本篇只是公開文件分析，不是替任何個案出具法律結論。12-04 聲明引用的補正建議，也不在此擴張為所有授權通用的期限規則。</li>
+</ul>
+<h2 id="_4">三、文章怎麼安排：先釐清物件，再留下驗收問題<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>iThome 更新後的結構可分四段：</p>
+<ol>
+<li><strong>導言先報處置結果</strong>：先交代官方說明、重新上架與授權分層，讓讀者知道事件狀態已改變，而非仍停在下架當下。</li>
+<li><strong>回補爭議與時序</strong>：交代來源、語系與先前授權疑義，讀者才知道這次到底修了什麼。晚間更新插在前段，後段仍保有先前「尚未公布上架時間」的敘述；應按各自時間讀，不把舊處置中狀態當成目前結論。</li>
+<li><strong>以問答拆用途</strong>：從專案任務、語料來源到口音與來源標示，降低把資料包直接等同權重的風險。</li>
+<li><strong>文末保留未解問題</strong>：從「已修正示範資料」轉回「實際訓練與政府驗收是否揭露」。敘事效果是承認補件，同時不把危機說明當作整案驗收。</li>
+</ol>
+<p>以上是段落功能判讀，不是宣稱作者具有某種心理動機。報導主要依據同一官方說明，不能因重述很多次就提高獨立證據強度。</p>
+<h2 id="_5">四、關鍵口徑：別把檔案標籤變成能力分數<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>四個語種</strong>是專案支援／示範包範圍，不代表四個語種的品質相同，也不代表所有口音都驗過。</li>
+<li><strong>Common Voice 22.0</strong>是來源版本，不是模型版本，更不是已發布模型的完整訓練資料版本。</li>
+<li><strong><code>train</code>／<code>test</code></strong> 是這份資料包的切分名稱；若僅用它試跑流程，不能直接當正式模型訓練／獨立測試的對應清冊。</li>
+<li><strong><code>zh-CN</code></strong> 是此次公告所述刪除條件的標記，不能直接當錄音者身分、所在地、全部口音特徵或資料風險的真值。是否適合某應用，另須定義測試母體。</li>
+<li><strong>資料卡的規模區間</strong>不是精確筆數或可用時數。本輪未數資料與音訊，不報一個看似精確的全量規模，也不量化移除比例。</li>
+<li>GitHub 文件的硬體與耗時屬建議／估計，本輪沒有控制模型、音訊及裝置條件實測，不能用它們推出正式服務延遲或每件成本。</li>
+</ul>
+<h2 id="_6">五、產業機制與成本：公共成果的價值也在降低交接摩擦<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p><strong>本筆記推論</strong>：即使資料不是新蒐集，清楚的格式、來源映射、訓練流程與部署接口仍可能有公共價值。最直接的收益對象是缺少 ML 工程能力、但已有自有領域語料的業者；示範包能縮短第一次接通流程的時間，而不是自動給它完整領域能力。</p>
+<p>代價在另一端：若物件邊界含糊，開發者就得重做來源辨識、確認授權與資料版本；政府／承包團隊也要承受補件、外部檢視及維護成本。成本未必消失，只可能從發布者轉給每一個下游使用者。</p>
+<p>本次資料卡新增的 <code>source_record</code>、文字／音訊授權與合成標記，讓後續追溯有可設計的接口；但<strong>欄位存在不是欄位正確，更不是模型用料已被追溯</strong>。真正要降低重複查核，還需要版本化清冊與交付責任人。</p>
+<p>對客服或金融使用者，剩餘瓶頸也不一定在模型參數：取得合法且代表現場的錄音、安排標註、隔離獨立測試、處理專有詞與人工覆核，可能比「能跑起來」耗時。此處是機制推論，本輪沒有企業成本調查，不量化節省。</p>
+<h2 id="_7">六、第一性原理：先問哪一項不確定性被移除了<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>最基本問題</strong>：下游要能決定「這個版本可否使用、怎樣再訓練、誰負責錯誤」，不是只知道檔案可以下載。</li>
+<li><strong>制度約束</strong>：程式、權重、資料及應用是不同權利物件；政府委外又有成果認定與驗收責任，不能用公開上架取代契約證據。</li>
+<li><strong>技術約束</strong>：示範資料可以驗工具鏈，現場音訊分布才決定部署效果；合成音訊也不等於真人、噪音與對話互動的完整覆蓋。</li>
+<li><strong>時間約束</strong>：來源補件、實際資料查核、模型履歷揭露、場域驗收各有時鐘。昨晚完成第一件，不能回填成其他事情也已完成。</li>
+<li><strong>誘因與瓶頸</strong>：發布者容易展示可下載物，下游需要可追溯、可維護的交付；兩者落差應靠明確驗收物件縮小，而不是臆測誰有惡意。</li>
+</ul>
+<h2 id="_8">七、替代解釋與反事實<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>合理替代解釋：主要是發布治理與說明失配，而非模型本身沒有成果。</strong> 若此解釋較接近事實，後續應看到既存的訓練／驗收紀錄可以與權重版本接起來，並能解釋示範包在交付中的定位。</li>
+<li><strong>另一種可能：示範包即使補件，整體仍不足以降低下游導入成本。</strong> 若是如此，應看到試跑需大量人工修文件、資料版本對不上或缺少可重現結果；本輪未跑流程，不能提前判定。</li>
+<li><strong>口音多樣性與移除語系標記不必然誰對誰錯。</strong> 若目標是跨口音客服，應在明確分層的獨立音訊上比較保留／移除對品質的影響；若只是修正示範包定位，應說明適用範圍，而不是宣稱模型品質因此提高。公開包被移除的樣本若本來沒有用於正式模型訓練，更不能直接推出已發布權重因此改變。</li>
+</ol>
+<h2 id="_9">八、下一步追蹤：期限與會改變判斷的證據<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>至 2026-12-20：查公開包一致性。</strong> 追來源／版本對照、實際檔案 metadata、授權及合成標記是否一致，是否提供可核對的變更清單。若只改文字、沒有資料層對照，對「可追溯交付」的信心不提高。</li>
+<li><strong>至 2027-01-06：查模型履歷或治理文件。</strong> 追權重 hash、資料清冊或可接受的分級揭露、委外／驗收責任與外部檢視範圍。敏感資料未必能全數公開，可提供聚合統計或受控稽核；未公開不等於沒有，但對外判斷仍保留缺口。這是本筆記觀察期限，不是官方承諾。</li>
+<li><strong>下一次具名場域試點：查真正使用效益。</strong> 要求同樣音訊母體下的字錯誤率、關鍵實體／數字錯誤、人工修正分鐘與延遲，另列失敗及覆核。比較原基底、專案模型、領域微調後版本，才知道收益來自哪一段；沒有試點原件就不報改善率。</li>
+</ul>
+<h2 id="_10">九、可重用模型：四張清單，逐一交還責任<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<p>研究任何「開源 AI 成果」時，先要求四張可連接但不可互相替代的清單：</p>
+<ol>
+<li><strong>物件清單</strong>：示範資料、正式訓練資料、權重、程式、API 分別是什麼版本。</li>
+<li><strong>權利清單</strong>：每個物件由誰提供，哪些來源、授權與限制適用；聲明與原件分開。</li>
+<li><strong>履歷清單</strong>：哪些輸入／處理產生哪個權重與發布包，誰能核對。</li>
+<li><strong>驗收清單</strong>：誰的任務、哪種母體、什麼錯誤與成本由誰承擔。</li>
+</ol>
+<p>與 <a href="../../2026-11-17/01-E187%E8%BC%B8%E5%87%BA%E8%A6%81%E5%88%86%E9%96%8B%E6%AA%A2%E6%B8%AC%E9%A9%97%E8%AD%89%E5%B8%82%E5%A0%B4%E6%8E%A1%E4%BF%A1%E8%88%87%E8%AE%8A%E6%9B%B4%E8%B2%AC%E4%BB%BB/">E187 的檢測、採信及變更責任</a>可作證據治理對讀；不是指兩案有相同認證或制度關係。本次增加的是語料／模型的交付邊界案例，尚不足改寫跨日產業成熟度判斷。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 CY Wang
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/wicanr2/industry-ai-notes" target="_blank" rel="noopener" title="GitHub repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "search.share", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+        <script src="../../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
