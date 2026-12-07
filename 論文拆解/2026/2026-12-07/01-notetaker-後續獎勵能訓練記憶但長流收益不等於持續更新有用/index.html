@@ -1,0 +1,802 @@
+
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="從產業新聞與論文方法累積可驗證的 AI 研究判斷">
+      
+      
+      
+        <link rel="canonical" href="https://wicanr2.github.io/industry-ai-notes/%E8%AB%96%E6%96%87%E6%8B%86%E8%A7%A3/2026/2026-12-07/01-notetaker-%E5%BE%8C%E7%BA%8C%E7%8D%8E%E5%8B%B5%E8%83%BD%E8%A8%93%E7%B7%B4%E8%A8%98%E6%86%B6%E4%BD%86%E9%95%B7%E6%B5%81%E6%94%B6%E7%9B%8A%E4%B8%8D%E7%AD%89%E6%96%BC%E6%8C%81%E7%BA%8C%E6%9B%B4%E6%96%B0%E6%9C%89%E7%94%A8/">
+      
+      
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.20">
+    
+    
+      
+        <title>NoteTaker：後續獎勵能訓練記憶，但長流收益不等於持續更新有用 - Industry AI Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.e53b48f4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="industry-light" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#notetaker" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <span class="site-purpose">不只摘要：追蹤問題、證據、敘事與可重用的思考模型</span>
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../../../.." title="Industry AI Notes" class="md-header__button md-logo" aria-label="Industry AI Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19.07 14.88 2.05 2.05L15.06 23H13v-2.06zm1.97-1.75c.14 0 .27.06.38.17l1.28 1.28c.22.21.22.56 0 .77l-1 1-2.05-2.05 1-1c.11-.11.25-.17.39-.17M17 4v6l-2-2-2 2V4H9v16h2v2H7c-1.05 0-2-.95-2-2v-1H3v-2h2v-4H3v-2h2V7H3V5h2V4a2 2 0 0 1 2-2h12c1.05 0 2 .95 2 2v6l-2 2V4zM5 5v2h2V5zm0 6v2h2v-2zm0 6v2h2v-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Industry AI Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              NoteTaker：後續獎勵能訓練記憶，但長流收益不等於持續更新有用
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="industry-light" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切換至深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切換至深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="industry-dark" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切換至淺色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切換至淺色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/wicanr2/industry-ai-notes" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    wicanr2/industry-ai-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Industry AI Notes" class="md-nav__button md-logo" aria-label="Industry AI Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19.07 14.88 2.05 2.05L15.06 23H13v-2.06zm1.97-1.75c.14 0 .27.06.38.17l1.28 1.28c.22.21.22.56 0 .77l-1 1-2.05-2.05 1-1c.11-.11.25-.17.39-.17M17 4v6l-2-2-2 2V4H9v16h2v2H7c-1.05 0-2-.95-2-2v-1H3v-2h2v-4H3v-2h2V7H3V5h2V4a2 2 0 0 1 2-2h12c1.05 0 2 .95 2 2v6l-2 2V4zM5 5v2h2V5zm0 6v2h2v-2zm0 6v2h2v-2z"/></svg>
+
+    </a>
+    Industry AI Notes
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/wicanr2/industry-ai-notes" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    wicanr2/industry-ai-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首頁
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E7%A0%94%E7%A9%B6%E5%B0%8E%E8%A6%BD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    研究導覽
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E6%96%B0%E8%81%9E%E6%8B%86%E8%A7%A3/2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    每日新聞
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    論文拆解
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E6%96%87%E7%AB%A0%E6%8B%86%E8%A7%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    文章拆解
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%B0%88%E9%A1%8C%E8%A8%8E%E8%AB%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    專題討論
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E6%80%9D%E8%80%83%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    思考模型
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%85%B6%E4%BB%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    其他筆記
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E7%AD%86%E8%A8%98%E6%95%B4%E7%90%86%E6%96%B9%E5%90%91/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    整理方向
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      來源與實際閱讀邊界
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      一、真正缺口：會用筆記，不代表會寫出值得用的筆記
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      二、方法：把「事後知道」與「能影響哪一次得分」分清楚
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二、方法：把「事後知道」與「能影響哪一次得分」分清楚">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 任務、輸入輸出及最小狀態
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-sft-rl" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 資料與 SFT：先教會「怎麼改」，才等得到 RL 訊號
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-rl" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. RL：同一串題目作對照，只往後分配獎勵
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 推論迴圈與成本
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      三、實驗測了什麼，沒有測什麼？
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="三、實驗測了什麼，沒有測什麼？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      任務流與評分口徑
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      主結果：改善記憶寫作，不是升級同一個完整 agent 的排名
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      能支持機制的消融與反例
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      四、第一性原理：可複用的是哪種狀態？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      五、可回收的研究問題：長流保持收益，和長流還在學，是兩種證據
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      原文定位
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="notetaker">NoteTaker：後續獎勵能訓練記憶，但長流收益不等於持續更新有用<a class="headerlink" href="#notetaker" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>研究問題：怎樣讓 agent 寫下對下一批工作有用的經驗，而不只是上一題的摘要？
+核心改動：凍結解題模型，先用老師示範教 notebook 改寫，再只用該次改寫之後的任務獎勵訓練記憶模型。
+最重要的保留：在較長任務流維持高分，不等於後半段持續改寫仍有增益；作者自己的凍結記憶實驗，只有 ALFWorld 顯示較明確的後續更新收益。</p>
+</blockquote>
+<h2 id="_1">來源與實際閱讀邊界<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>論文</strong>：Learning to Learn Experiential Knowledge。</li>
+<li><strong>作者</strong>：Tong Chen、Teng Xiao、Mohan Cao、Chuanyang Jin、Faeze Brahman、Akari Asai、Hannaneh Hajishirzi、Luke Zettlemoyer。</li>
+<li><strong>版本</strong>：<a href="https://arxiv.org/abs/2612.06319v1">arXiv:2612.06319v1</a>；2026-12-03 18:59:55 UTC 提交。2026-12-07 核對無版本摘要頁，只見 v1，未見撤稿標示。</li>
+<li><strong>原件</strong>：<a href="https://arxiv.org/pdf/2612.06319v1">官方 PDF</a>／<a href="https://arxiv.org/html/2612.06319v1">版本化 HTML</a>／<a href="https://github.com/chentong0/notetaker">作者所列程式庫</a>（本次未審碼）。</li>
+<li><strong>擷取／閱讀日期</strong>：2026-12-07（Asia/Taipei），本輪實際於 10:52 後執行；不是把此時取得的材料寫成 09:00 已知。</li>
+<li><strong>實讀範圍</strong>：官方 32 頁 PDF 文字抽取；摘要、§1、§3–7、附錄 A.1–A.6、B、C.1–C.3，表 1–8 與相關圖說。§2 讀方法定位段落；附錄 D 僅看到開頭與 AppWorld Base 範例前段，未完整讀其餘範例。圖只讀文字／圖說，未逐幅視覺核圖；參考文獻未逐條查證。沒有獨立的 Limitations 章，本筆記的限制來自上述協定與結果，不冒稱讀過不存在的章節。</li>
+<li><strong>未做</strong>：重跑訓練／評估、下載資料、審查 artifact 或比對所有 notebook。使用既有 <code>pdftotext -layout</code>，字型 warning 未阻止抽取，未安裝重型依賴。以下數值均為作者報告，不是本筆記重現。</li>
+</ul>
+<h2 id="_2">一、真正缺口：會用筆記，不代表會寫出值得用的筆記<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>作者把能力拆成兩件事：task model 根據 notebook 解題；notebook model 根據軌跡寫下未來可用的知識。同一個較小模型可能會利用好規則，卻不會從錯誤抽出規則。§1 的分頁 API 例子是：記住這次 Spotify 的五首歌，未必能幫下一次 Venmo 查帳；記住「清單 API 可能分頁，批次修改前先取完整集合」，才可能跨工具重用。</p>
+<p>因此本文不只換記憶儲存格式，也不訓練解題模型本身；要學的是<strong>從歷史到可重用上下文的更新政策</strong>。作者的 minimal harness 仍有 prompt、輸出清理與容量限制，不是零設計。主表比較還涉及額外 SFT／RL 訓練，不能解讀成在同訓練成本下證明所有人工記憶架構都較差。（§3、§4、附錄 C）</p>
+<h2 id="_3">二、方法：把「事後知道」與「能影響哪一次得分」分清楚<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. 任務、輸入輸出及最小狀態<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>每個任務流由可獨立解決、但共享工具規則或策略的任務組成。跨任務唯一傳遞的內容是 notebook；當前任務內仍有環境觀察與互動歷史，不能把 notebook 當成完整環境狀態。</p>
+<div class="arithmatex">\[
+\widehat m^{(k+1)}\sim\pi_\theta(\cdot\mid m^{(k)},\tau^{(k)}),\qquad
+m^{(k+1)}=C\!\left(\widehat m^{(k+1)}\right).
+\]</div>
+<p>這裡 <span class="arithmatex">\(k\)</span> 是任務位置；<span class="arithmatex">\(m^{(k)}\)</span> 是解第 <span class="arithmatex">\(k\)</span> 題前的文字筆記；<span class="arithmatex">\(\tau^{(k)}\)</span> 是該題可見觀察／動作軌跡，含終局回饋；<span class="arithmatex">\(\pi_\theta\)</span> 是參數為 <span class="arithmatex">\(\theta\)</span> 的記憶更新模型；<span class="arithmatex">\(\widehat m\)</span> 是它輸出的完整新筆記；<span class="arithmatex">\(C\)</span> 是清理並套容量上限的轉換。白話說：不是追加一句摘要，而是允許重排、合併、刪除後交出整份替代筆記。空輸出會清空記憶。（式 1、C.2）</p>
+<p>共同主限制是 16,384 bytes，ALFWorld 的 Qwen 實作採 4,000 tokens 近似限制；bytes 與 tokens 不是精確等價。輸出清理會去除 code fence／行號並中和特定 role/tag，但這不是部署安全或抗注入驗證。task model 的隱藏推理不交給 notebook model；記憶模型可讀可見互動與事後回饋。（B、C.2）</p>
+<h3 id="2-sft-rl">2. 資料與 SFT：先教會「怎麼改」，才等得到 RL 訊號<a class="headerlink" href="#2-sft-rl" title="Permanent link">&para;</a></h3>
+<p>每個 benchmark、每個模型尺寸各訓練一個 notebook model，初始化自 Qwen3.5-4B 或 9B。解題模型為另一個同尺寸、凍結的實例。老師 Kimi-K2.6 看學生解題軌跡與舊 notebook，生成整份改寫作監督例；學生做兩個 epochs 的 supervised fine-tuning（SFT），再進 RL。本文並非一個已跨三個 benchmark 聯合訓練的通用記憶模型。（§3.2、§4.3、B）</p>
+<p>SFT 在此不只是文字風格蒸餾：從 base 直接 RL 時，AppWorld 很多 rollout group 的得分完全相同，沒有相對優勢可學。§6.2 的比較支持冷啟動價值，但不證明其他老師、資料量或探索方法都不行。原件所讀部分未列出精確 SFT 範例數，本筆記不補估。</p>
+<h3 id="3-rl">3. RL：同一串題目作對照，只往後分配獎勵<a class="headerlink" href="#3-rl" title="Permanent link">&para;</a></h3>
+<p>一個 group 共用相同有序題目，但獨立抽樣 <span class="arithmatex">\(G=16\)</span> 條 rollout。每條從空筆記開始，先解第零題；之後改寫、解下一題、收獎勵，共 <span class="arithmatex">\(K=8\)</span> 次 notebook 更新。依 §3.3／附錄 B 的精確定義，一段是 <span class="arithmatex">\(K+1\)</span> 題，而非把「八次更新」當「總共八題」。</p>
+<div class="arithmatex">\[
+\widetilde r_g^{(k)}=r_g^{(k)}-\frac{1}{G-1}\sum_{h\ne g}r_h^{(k)},\qquad
+R_g^{(k)}=\sum_{\ell=k}^{K}\widetilde r_g^{(\ell)}.
+\]</div>
+<p><span class="arithmatex">\(r_g^{(k)}\)</span> 是第 <span class="arithmatex">\(g\)</span> 條 rollout 在第 <span class="arithmatex">\(k\)</span> 題的獎勵；<span class="arithmatex">\(h\)</span> 是同組其他 rollout；<span class="arithmatex">\(\widetilde r\)</span> 是扣除其他 rollout 同題平均後的相對得分；<span class="arithmatex">\(\ell\)</span> 是往後加總的任務位置；<span class="arithmatex">\(R\)</span> 是給第 <span class="arithmatex">\(k\)</span> 次更新的後綴回報。這次更新發生在第 <span class="arithmatex">\(k-1\)</span> 題結束後，所以可以影響第 <span class="arithmatex">\(k\)</span> 題及後面，不能拿第 <span class="arithmatex">\(k-1\)</span> 題的成敗獎勵它。（式 2）</p>
+<p>再令 <span class="arithmatex">\(A_g^{(k)}=R_g^{(k)}/(\sigma_R+\epsilon)\)</span>：<span class="arithmatex">\(A\)</span> 是更新的優勢、<span class="arithmatex">\(\sigma_R\)</span> 是跨 rollout／位置共同計算的後綴回報尺度、<span class="arithmatex">\(\epsilon\)</span> 是防止除零的小正數。用同一尺度保留不同位置回報的相對量級；它不是誤差條、信賴區間或風險上界。這個更新層級優勢分給該份 notebook 的每個輸出 token，以 clipped group-relative policy objective 訓練；沒有 learned value model、KL penalty 或 entropy bonus。（式 3–4、B）</p>
+<p>與 baseline 的真正不同之處是：整條流的 outcome reward 把同一分數交給每次更新，會摻入更新前已發生的結果；只看 next-task reward 又可能漏掉隔幾題才重用的規則。NoteTaker 介於二者之間：按題位置去難度差、只收後綴獎勵。<strong>本筆記判讀</strong>：「causal」首先是時間上的可影響邊界，不是已識別每條筆記事實的反事實貢獻。後面的多次改寫、任務組合及整份筆記仍一起影響回報，不能由此說某一條規則已被因果驗證。</p>
+<h3 id="4">4. 推論迴圈與成本<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<p>部署時兩個模型權重都固定，但 notebook 每題後仍會改變：讀筆記 → 完成任務 → 收終局回饋 → 改寫完整筆記 → 下一題。task model 溫度為 0，隱藏 reasoning 關閉；notebook 更新溫度為 1。AppWorld／MiniGrid 最多 20 次互動回合、ALFWorld 最多 50 次 action；不是無限重試到過關。（B、C）</p>
+<p>凍結權重不等於零學習成本：作者報 SFT 使用 8 張 H200 約 4–5 小時，單一 benchmark 完整 RL 約 70 小時；部署另有每題改寫、讀取及上下文成本。本次所讀內容未提供完整端到端延遲／金錢成本的公平比較，因此不推論實務上一定更便宜。（B）</p>
+<h2 id="_4">三、實驗測了什麼，沒有測什麼？<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="_5">任務流與評分口徑<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>AppWorld</strong>：API／應用操作。Train、Test-Normal、Test-Challenge 分別有 90、168、417 題；Normal 是同應用／API 的新題，Challenge 包含訓練未見應用與較複雜跨應用工作。</li>
+<li><strong>ALFWorld</strong>：文字家務環境，從合法動作清單選命令；訓練含簡單取放、燈下查看、清洗後放置；測試含加熱、冷卻、雙物件放置。不是視覺真機操作。</li>
+<li><strong>MiniGrid</strong>：訓練六個語意 family、47 個環境 variant；測試五個不重疊 family、18 個 variant。每條流在一個 family 內抽新 seed 實例。</li>
+<li><strong>共同口徑</strong>：每流 40 題、起始筆記為空、任務順序隨機而非刻意由難到易。逐題二元成功取流內平均；主表 1／2 用每 split 前十條流，附錄表 3 用五十條。多條流可能重用 benchmark 題目，不能把所有 task outcome 當獨立真實部署樣本。</li>
+<li><strong>平均分</strong>：先平均 AppWorld 的兩個測試 split，再與 ALFWorld、MiniGrid 等權平均，不是把所有環境任務合併的成功率。（§4、表 1–3、B）</li>
+</ul>
+<h3 id="agent">主結果：改善記憶寫作，不是升級同一個完整 agent 的排名<a class="headerlink" href="#agent" title="Permanent link">&para;</a></h3>
+<p>固定 Qwen3.5-9B 解題器，minimal harness 的原始 notebook model、SFT、SFT+RL 三者 held-out 平均為 <strong>33.6、42.1、53.8</strong>。最終 AppWorld Normal／Challenge 為 <strong>34.0／25.8</strong>，ALFWorld <strong>87.6</strong>，MiniGrid <strong>44.0</strong>。（表 1–2）</p>
+<p>基線包含 No Memory、AWM、ReasoningBank、ACE、Minimal，以及只替換 notebook model 的 GPT-5.6-Sol、Fable-5.1、Kimi-K2.6。最終平均高於表中的 GPT notebook model，但低於 Fable notebook model；不能改寫成小模型整體能力超越前沿模型。作者也試 Qwen3.5-27B 等其他 task model，支持一定程度的 writer／reader 分離遷移；不是任意 reader、工具或物理環境皆有效。（表 2、圖 3）</p>
+<h3 id="_6">能支持機制的消融與反例<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>回報設計</strong>：AppWorld 表 5 比較兩個訓練 seed，causal accumulated reward 的 4B／9B held-out 成功率為 14.5／24.6，trajectory outcome 為 12.3／20.8。next-task 只有一次訓練 run；主結果及多數其他條件也只有單一獨立 training seed。附錄 B 說消融採固定 optimizer steps 的有限預算，不是收斂證明，亦不能混用主表最終 checkpoint。</li>
+<li><strong>人工規則基線</strong>：表 3 的有種子 ACE／static manual 明顯改善 AppWorld；但 seeded ACE 還多了失敗後 reflection 重試（只計第一次作答），不只是換初始筆記。這支持「先驗規則有價值」，也提醒主表空筆記條件不是原始 ACE 所有設定的總結。（A.1）</li>
+<li><strong>回饋不是免費 oracle</strong>：AppWorld detailed feedback 含需求級 evaluator test report，可能給 assertion、實際／期望值；held-out 不給 reference solution。相同訓練模型改成僅成功／失敗回饋，9B NoteTaker 的 AppWorld 為 <strong>29.1 → 11.4</strong>；ALFWorld／MiniGrid 同組結果則接近。這是表 6 的獨立報告口徑，不與主表 25.8 或 34.0 拼接。說它在沒有細診斷時仍有收益可以，說它不依賴評測回饋則不成立。（A.4、C.1）</li>
+<li><strong>長流效果與持續學習分開</strong>：圖 7 的 prefix-average 隨任務位置提高，可能只表示早期學到的筆記一直有用。表 7 因此讓前八次更新後的筆記凍結，對照持續更新。9B 全 40 題：ALFWorld <strong>84.4 → 86.6</strong>，最後八題 <strong>88.2 → 96.3</strong>；AppWorld 全流 <strong>29.9 → 29.1</strong>，MiniGrid <strong>41.4 → 41.7</strong>。作者說後兩者相近，不是普遍持續更新有效；也不能從小差異宣判顯著退步，原表沒有相應不確定區間。（A.5–A.6）</li>
+<li><strong>容量與後期狀態</strong>：9B AppWorld 長流有 26–34% 更新達筆記上限。從中段筆記初始化 RL 並未勝過從空開始；A.2 某些後期組無梯度是全部失敗，不是全都成功的「飽和」。只增加部署相似狀態，不保證帶來可用學習訊號。（A.2、B）</li>
+</ol>
+<p>§6.3 的人工分類顯示 RL 後較常有規則／程序式引導，但不是逐項介入實驗；本次未讀完整附錄 D，不能從選例斷言這些形式就是全部收益的因果來源。</p>
+<h2 id="_7">四、第一性原理：可複用的是哪種狀態？<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p><strong>最小必要狀態不是上一題全部細節，而是未來決策會用到、且適用條件尚成立的資訊。</strong> 筆記把任務軌跡壓成有損通道；容量固定時，記住當次參數、通用程序、錯誤診斷與適用例外會互相排擠。本文學到的是特定任務分布下有用的壓縮／更新政策，不是普遍正確的知識庫。</p>
+<p>可能有效的條件：任務間確實重用規則，讀者有能力執行筆記，事後回饋足以區分錯因，未來任務在短訓練窗口內至少偶爾兌現收益。若工具快速改版、任務不重複、診斷稀薄或知識很久後才有用，短後綴獎勵可能淘汰珍貴但暫時無回報的知識。以上是由方法提出的待驗假說，不是作者已完成的失效實驗。</p>
+<p>Physical AI 的邊界尤其重要：這裡的 ALFWorld 是文字環境，MiniGrid 是離散控制；沒測感測誤差、連續接觸、負載、煞停、碰撞或安全監督器。能學到「加熱後再放置」的程序，不等於能控制真機安全完成它。把更新政策移去現場前，還要另建觀察、技能能力與風險界線。</p>
+<h2 id="_8">五、可回收的研究問題：長流保持收益，和長流還在學，是兩種證據<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p>與<a href="../../../../%E7%A0%94%E7%A9%B6%E5%B0%8E%E8%A6%BD/">研究導覽</a>的「不更新權重，究竟凍結了什麼？」對讀，本文提供一個更細的檢查：分別凍結<strong>模型權重、筆記更新政策、筆記內容</strong>，比較後段相同任務與預算的表現。這是對既有問題的新增方法證據，不表示本次已重讀舊論文或驗證跨系統整合。</p>
+<ol>
+<li><strong>持續更新何時才值得？</strong> 預先固定相同的後段任務順序，比較持續更新、固定第八次筆記、清空筆記，以及只保留初期通用規則；分報後段成功、改寫 tokens／延遲與錯規則累積。若大部分增益早期已取得，何時應停止付更新成本？</li>
+<li><strong>延遲信用到底需要多長？</strong> 控制同一規則的首次寫入與再次使用間隔，固定抽樣任務、optimizer steps 及實際算力預算，比較 next-task／causal suffix／outcome；不要只用前綴均分反推知識重用。若收益到第八次更新以後才出現，短流訓練是否系統性忽略它？</li>
+<li><strong>細診斷換成現場回饋還剩多少？</strong> 在未見工具版本與較稀薄回饋下重新凍結驗收，保留完整筆記版本與失敗軌跡，分離 reader 不會做、writer 寫錯、容量刪掉與規則過期；再談真機，不從文字 benchmark 直接宣稱可部署。</li>
+</ol>
+<h2 id="_9">原文定位<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p>方法見 <a href="https://arxiv.org/html/2612.06319v1#S3">HTML §3</a>；主表／評估見 PDF §4–6；回饋、晚期更新與訓練細節見附錄 A.4–A.6、B、C。以版本化 PDF 為本篇的數字／協定依據，候選搜尋與取捨見<a href="../">當日索引</a>。</p>
+<p><a href="../../">年度索引</a>｜<a href="../../../">論文總索引</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 CY Wang
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/wicanr2/industry-ai-notes" target="_blank" rel="noopener" title="GitHub repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "search.share", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+        <script src="../../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
