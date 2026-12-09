@@ -1,0 +1,768 @@
+
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="從產業新聞與論文方法累積可驗證的 AI 研究判斷">
+      
+      
+      
+        <link rel="canonical" href="https://wicanr2.github.io/industry-ai-notes/%E6%96%B0%E8%81%9E%E6%8B%86%E8%A7%A3/2026/2026-12-09/01-%E9%9B%B2%E7%AB%AFPLC%E8%A6%81%E5%88%86%E9%96%8B%E7%AD%89%E6%95%88%E8%B7%9D%E9%9B%A2%E6%8E%A7%E5%88%B6%E5%9B%9E%E6%87%89%E8%88%87%E6%96%B7%E7%B7%9A%E8%B2%AC%E4%BB%BB/">
+      
+      
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.20">
+    
+    
+      
+        <title>雲端 PLC：等效距離、控制回應與斷線責任要分開 - Industry AI Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.e53b48f4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="industry-light" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#plc" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <span class="site-purpose">不只摘要：追蹤問題、證據、敘事與可重用的思考模型</span>
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../../../.." title="Industry AI Notes" class="md-header__button md-logo" aria-label="Industry AI Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19.07 14.88 2.05 2.05L15.06 23H13v-2.06zm1.97-1.75c.14 0 .27.06.38.17l1.28 1.28c.22.21.22.56 0 .77l-1 1-2.05-2.05 1-1c.11-.11.25-.17.39-.17M17 4v6l-2-2-2 2V4H9v16h2v2H7c-1.05 0-2-.95-2-2v-1H3v-2h2v-4H3v-2h2V7H3V5h2V4a2 2 0 0 1 2-2h12c1.05 0 2 .95 2 2v6l-2 2V4zM5 5v2h2V5zm0 6v2h2v-2zm0 6v2h2v-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Industry AI Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              雲端 PLC：等效距離、控制回應與斷線責任要分開
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="industry-light" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切換至深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切換至深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="industry-dark" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切換至淺色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切換至淺色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/wicanr2/industry-ai-notes" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    wicanr2/industry-ai-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Industry AI Notes" class="md-nav__button md-logo" aria-label="Industry AI Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19.07 14.88 2.05 2.05L15.06 23H13v-2.06zm1.97-1.75c.14 0 .27.06.38.17l1.28 1.28c.22.21.22.56 0 .77l-1 1-2.05-2.05 1-1c.11-.11.25-.17.39-.17M17 4v6l-2-2-2 2V4H9v16h2v2H7c-1.05 0-2-.95-2-2v-1H3v-2h2v-4H3v-2h2V7H3V5h2V4a2 2 0 0 1 2-2h12c1.05 0 2 .95 2 2v6l-2 2V4zM5 5v2h2V5zm0 6v2h2v-2zm0 6v2h2v-2z"/></svg>
+
+    </a>
+    Industry AI Notes
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/wicanr2/industry-ai-notes" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    wicanr2/industry-ai-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首頁
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E7%A0%94%E7%A9%B6%E5%B0%8E%E8%A6%BD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    研究導覽
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    每日新聞
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E8%AB%96%E6%96%87%E6%8B%86%E8%A7%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    論文拆解
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E6%96%87%E7%AB%A0%E6%8B%86%E8%A7%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    文章拆解
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%B0%88%E9%A1%8C%E8%A8%8E%E8%AB%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    專題討論
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E6%80%9D%E8%80%83%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    思考模型
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%85%B6%E4%BB%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    其他筆記
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E7%AD%86%E8%A8%98%E6%95%B4%E7%90%86%E6%96%B9%E5%90%91/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    整理方向
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      原文、時間與實讀範圍
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      一、核心命題與逐項證據鏈
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="一、核心命題與逐項證據鏈">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 測的是整合後控制回應，不宜縮成單程通信延遲
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-900" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 900 公里是注入延遲後的等效通信條件
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-ot" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. OT 網路的優先控制是必要配套之一
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 商用化、降本與 AI 仍是下一階段
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      二、文章怎樣安排，產生什麼敘事效果
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      三、關鍵數字與不能換算的口徑
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      四、產業機制：搬走硬體，會留下什麼責任？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      五、合理替代解釋與反事實
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      六、追蹤指標與期限
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      七、可重用模型與跨日對讀
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="plc">雲端 PLC：等效距離、控制回應與斷線責任要分開<a class="headerlink" href="#plc" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>事件</strong>：日經 12-08 報導 NTT／東芝的遠端工廠控制實驗；12-07 公司原件補上量測與高負載條件。
+<strong>判斷</strong>：有價值的新證據是整合工廠網路、APN 與 PLC 的控制回應，而不是只有光纖傳輸；但 900 公里是等效延遲環境，不是已跨 900 公里商轉的工廠。
+<strong>下一證據</strong>：追實際場址、失聯時的本地處置、測試分母與全成本；20ms 不能代替整條產線的安全及收益驗收。</p>
+</blockquote>
+<h2 id="_1">原文、時間與實讀範圍<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>新聞</strong>：<a href="https://zh.cn.nikkei.com/industry/scienceatechnology/65017-2026-12-08-10-11-56.html">日經中文網繁體版｜日企開發出0.02秒內控制900公里外工廠的技術</a>，頁內發表日 <strong>2026-12-08</strong>；可見主文未署個人作者。事件宣布日為 12-07，不以網址時間取代頁內日期。</li>
+<li><strong>主要查證原件</strong>：<a href="https://www.global.toshiba/jp/news/infrastructure/2026/12/news-20261207-01.html">NTT／東芝聯名｜IOWN APNとクラウド型PLCにより、工場設備からデータセンターまでエンド・ツー・エンドで高速制御の商用提供可能な品質を確認</a>，<strong>2026-12-07</strong>，發布於東芝官網，機構署名 NTT 株式会社／株式会社東芝。</li>
+<li><strong>檢索日</strong>：2026-12-09，Asia/Taipei 08:01 後。實讀日經主文四段及公司原件的發表重點、背景、成果、技術、分工、展望與用語註解。公開 reader 可讀；另直接讀回東芝原站 HTTP 200，確認正文包含 900km 與 19.5。通用抽取工具不支援該後端，改用公開 reader，未繞過登入或付費限制。</li>
+<li><strong>未讀／未取得</strong>：圖 1–3 的圖像細節、逐筆資料、測試時數／樣本數、QoS 配置、完整負載波形、原始報告、客戶驗收與斷線安全分析。圖說可見不等於已分析圖中拓樸。舊 2025 年公告只見本次原件回溯，不宣稱另行補讀。</li>
+<li><strong>入選理由</strong>：工業控制雲端化把「通信夠快」推到「共同調校後控制夠快」，原件也明示無 QoS 時曾停止控制；有可辨認的機制與邊界，非單純距離紀錄。</li>
+</ul>
+<h2 id="_2">一、核心命題與逐項證據鏈<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. 測的是整合後控制回應，不宜縮成單程通信延遲<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p><strong>原件可確認的文字事實</strong>：用語註解將「控制回應時間」定義為 PLC 發出控制信號到收到設備回應的時間；成果段說明量測包含雲端 PLC 處理至生產設備回應的 E2E 路徑。這是作者對測試口徑的定義，並未提供可供本筆記重算的原始序列。</p>
+<p><strong>公司主張</strong>：在所設條件中維持商用提供可能的品質。公司同時是技術供應方與實驗執行方；本筆記將結果保留為公司實驗披露，不當第三方認證。</p>
+<p><strong>新聞的呈現</strong>：日經第二段有交代「重現」900 公里環境，第三段以通信距離擴大串起進展。若只讀標題或把通信與控制回應混稱，容易把量測範圍縮窄，又把部署範圍放大。</p>
+<p><strong>本筆記推論</strong>：這比單純網路 ping 更接近工廠可用條件，但還不是從感測、AI 推理、控制命令到機械完成動作的全流程期限，也不是每種設備的安全證明。</p>
+<h3 id="2-900">2. 900 公里是注入延遲後的等效通信條件<a class="headerlink" href="#2-900" title="Permanent link">&para;</a></h3>
+<p><strong>原件事實／公司結果</strong>：環境位於 NTT 武藏野研發中心，對通信區間加入對應距離的傳輸延遲，重現 100–1,500km 相當條件；900km 時最大控制回應 <strong>19.5ms</strong>，1,500km 時 <strong>25.4ms</strong>。</p>
+<p><strong>本筆記推論</strong>：這支持該測試系統對所加延遲的承受範圍，不支持「已在兩座相距 900 公里的量產工廠長期使用」。實際路由、光路備援切換、場內設備及營運故障仍需場址證據。不能因等效環境而否認實驗價值，也不能因成功就刪掉等效兩字。</p>
+<h3 id="3-ot">3. OT 網路的優先控制是必要配套之一<a class="headerlink" href="#3-ot" title="Permanent link">&para;</a></h3>
+<p><strong>公司結果</strong>：10Gbps 線路遇到超過線路頻寬的突發負載，未做 QoS 時出現控制停止；加入優先控制等調校後維持穩定。QoS（Quality of Service，服務品質控制）在此是使控制流量優先通行的網路管理，不等於所有流量都更快。</p>
+<p><strong>本筆記推論</strong>：瓶頸不只在長途光路；工廠內共用 LAN 的排隊也能毀掉期限。改善可能依賴低抖動網路、優先權與 PLC 調校的聯合作用。公告沒有完整因子消融，不能將全部收益歸因於 APN，也無從把同負載下其他工業網路判為做不到。</p>
+<h3 id="4-ai">4. 商用化、降本與 AI 仍是下一階段<a class="headerlink" href="#4-ai" title="Permanent link">&para;</a></h3>
+<p><strong>公司目標</strong>：2027 年度以後實用化，後續與製造商做 PoC；不是 2027 年 1 月保證交付。原文使用日本年度口徑，本文不擅自補確切上線日。</p>
+<p><strong>作者／公司展望</strong>：集中控制可能減少設備、管理工時及耗電，日經另提出 AI 分析更容易反映到機械動作。</p>
+<p><strong>本筆記推論</strong>：這是架構帶來的可能選項，未見付費客戶、淨省工時或完整 AI 控制實驗。PLC 雲端化不等於把所有本地控制器、安全回路和維修人員移除。</p>
+<h2 id="_3">二、文章怎樣安排，產生什麼敘事效果<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>日經採四段短訊：<strong>速度／距離與宣布 → APN＋PLC 如何結合 → 對照 2025 年距離 → 降本、換線與 AI 用途</strong>。它先用讀者容易感受的空間與時間尺度建立突破感，再讓架構與商業意義接上。第二段保留重現環境是重要限定；末段的效益則仍是條件式，不宜讀成已驗收。</p>
+<p>公司原件則是：<strong>三項亮點 → 綜合結果 → 人力與分散管理背景 → 三項測試 → 三項技術 → 公司分工 → 商用路線與註解</strong>。先給商用品質結論，再在正文補上等效環境、無優先控制會停及控制回應定義。這種順序便於決策者讀重點，卻也讓只讀亮點的人漏掉條件。此為可觀察的文本效果，不推定作者有意隱瞞。</p>
+<p>讀法上的修正是把註解提前：先問「從哪裡計時到哪裡」，再看最大值，最後才談能搬走什麼設備。</p>
+<h2 id="_4">三、關鍵數字與不能換算的口徑<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>20ms</strong>：公告採用的控制回應門檻，不是所有工站通用的容許期限，更不是 AI 推理預算。原文註解與成果段對處理範圍的描述須一併保留，精確打點仍需測試協定。</li>
+<li><strong>19.5ms／900km 相當</strong>：所披露環境的最大值；沒有樣本數與觀察時長，不能推回全年違約率、可用率或最壞情況保證。未觀察到超時不代表超時機率為零。</li>
+<li><strong>25.4ms／1,500km 相當</strong>：公司稱對「約 25ms」可容忍用途有適用可能；25.4 不能直接宣稱滿足硬性 25ms 上界，須先取得工站真正期限。</li>
+<li><strong>10Gbps 以上負載</strong>：是對 10Gbps 線路施加的突發提供負載，不是線路已可傳超過 10Gbps，也不是所有流量均無丟包。</li>
+<li><strong>300km → 900km</strong>：原件回顧的等效距離擴展，不能當吞吐量、控制精度或省工成效同步成長。</li>
+<li><strong>長時間無超過 20ms</strong>：沒有公開精確時數、設備數與故障情境，不自填成 24 小時或整班測試；也不假設全部距離與負載條件都在同一長時測試中交叉覆蓋。</li>
+</ul>
+<h2 id="_5">四、產業機制：搬走硬體，會留下什麼責任？<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>最基本問題是：<strong>一個設備必須在指定期限內，依有效狀態收到可執行命令；若命令不到，現場仍要知道怎麼處理。</strong> 運算放哪裡是設計選擇，期限與物理責任不會因此消失。</p>
+<ul>
+<li><strong>技術約束</strong>：傳播、排隊、PLC 排程與設備回應共同吃掉時間預算；低抖動光路只處理部分來源。故障下是否保持安全，還有另一套驗收。</li>
+<li><strong>制度與時間約束</strong>：既有產線不能用研究展示直接換版。控制軟體版本、網路配置、變更窗口、責任界面與回退方案都須協調。2027 年度目標不是這些成本已完成。</li>
+<li><strong>誘因</strong>：供應商可爭取跨廠服務與持續維護角色；工廠可能用集中管理降低重複維運，但也可能承擔連線依賴與供應商切換成本。這是架構推論，未查得實際合約。</li>
+<li><strong>成本轉移</strong>：本地控制機資源可能減少，專線、優先控制、備援、場內改造、回歸測試與營運團隊可能增加。對雲端有利的設備數指標，不必然等於買方全成本下降。</li>
+<li><strong>共同失效</strong>：共用平台可減少配置差異，也可能讓錯誤更新同時影響多廠；如何分批換版、隔離與保留本地降級能力，比「集中」本身更重要。公告未交代，不代表一定未設計。</li>
+</ul>
+<h2 id="_6">五、合理替代解釋與反事實<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p><strong>替代解釋 A</strong>：穩定控制主要來自優先控制及仔細調校，而非 APN 單一元件。需要固定 PLC、設備與負載，對比網路及 QoS 組合，才可辨識增益；現公告支持整合方案，不支持元件排行。</p>
+<p><strong>替代解釋 B</strong>：設備減量未必轉成淨降本，因專線、備援及責任整合成本可能抵銷。反事實是同一工廠維持本地 PLC、只集中監控與版本管理：若效果接近而成本更低，沒有必要把全部控制閉環搬遠。</p>
+<p><strong>替代解釋 C</strong>：某些工站只需較寬期限，因此更長距離仍可能有用；另一些需更快的控制，20ms 也不足。不能用單一速度劃全產業可行邊界，必須先列設備／任務期限。</p>
+<p>若遠端控制的核心商業主張成立，應逐步看見：具名場址可用、斷線／換版仍能交還安全狀態、控制設備減量後全成本及可回收人時改善。若只反覆發布更長等效距離，而無這些證據，應維持「技術適用性增加、商業收益未驗」的判斷。</p>
+<h2 id="_7">六、追蹤指標與期限<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>截至 2027-03-31 的下一份技術／PoC 披露</strong>：查實際與等效路徑、連續時數／樣本分母、設備類型、各負載下最大值與分布，尤其失聯及路徑切換。未披露就維持未知，並非期限到即判失敗。</li>
+<li><strong>2027 年度首個正式服務或客戶案例</strong>：追 SLA 的計時起訖、排除條款、現場安全處置、支援責任與換版回退；不是只核「服務上線」。未取得合約時只記公開說法。</li>
+<li><strong>首個可比客戶運行季度</strong>：分報本地設備省下的成本、網路／備援／維運新增成本、可回收人工分鐘及停線損失；對照只集中管理而保留本地閉環的方案。無資料不估 ROI。</li>
+</ol>
+<p>以上為研究檢查點，不建立新排程，也不預設供應商會於指定日期公布資料。</p>
+<h2 id="_8">七、可重用模型與跨日對讀<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p>可重用模型是 <strong>「等效條件 → 量測邊界 → 期限覆蓋 → 失效處置 → 買方收益」五道交接</strong>。每一層都要新增證據，不能由一個漂亮最大值一路代言。</p>
+<p>可與<a href="../../2026-12-05/02-Asylon%E6%B7%B7%E5%90%88%E6%A9%9F%E9%9A%8A%E8%A6%81%E5%88%86%E9%96%8B%E6%B4%BE%E5%B7%A5%E6%93%8D%E4%BD%9C%E5%93%A1%E8%B2%A0%E8%8D%B7%E8%88%87%E6%AA%A2%E4%BF%AE%E6%94%BE%E8%A1%8C/">Asylon 的派工、人工負荷與檢修放行</a>對讀：集中調度不會自動消除現場責任；也與<a href="../../2026-12-02/02-OpenShell%E8%A6%81%E5%88%86%E9%96%8B%E6%AC%8A%E9%99%90%E4%B8%8A%E7%95%8C%E5%9F%B7%E8%A1%8C%E6%94%94%E6%88%AA%E8%88%87%E4%BB%BB%E5%8B%99%E6%AD%A3%E7%A2%BA/">OpenShell 的權限上界、攔截與任務正確</a>共享分層驗收問題。這些只是思考接口，不是技術採用或已整合的證據。</p>
+<p>今天新增的是工廠網路壅塞與等效距離的具體測試邊界，尚不足改寫既有跨日成熟度判斷，故不更新研究導覽。原始結果仍為公司自述、未重跑；沒有由低延遲推定 AI 自主性、安全認證或已達降本。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 CY Wang
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/wicanr2/industry-ai-notes" target="_blank" rel="noopener" title="GitHub repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "search.share", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+        <script src="../../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
